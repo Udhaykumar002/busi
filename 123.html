@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>WeddingBliss – Event Planning</title>
+<style>
+/* ===== GLOBAL ===== */
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --pink:#e91e8c;--pink-light:#fce4ec;--gold:#c9a84c;
+  --white:#fff;--dark:#1a0a0f;--gray:#6b7280;
+  --soft:#fff5f8;--border:#f3c6da;
+}
+body{font-family:'Segoe UI',sans-serif;background:var(--soft);color:var(--dark);}
+.hidden{display:none!important;}
+button{cursor:pointer;}
+input,select,textarea{outline:none;}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:#fce4ec;}
+::-webkit-scrollbar-thumb{background:var(--pink);border-radius:10px;}
+
+/* =============================
+   LANDING PAGE
+   ============================= */
+#landing{min-height:100vh;display:flex;flex-direction:column;}
+
+/* NAV */
+.land-nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 60px;background:rgba(255,255,255,0.95);
+  box-shadow:0 2px 20px rgba(233,30,140,0.1);
+  position:sticky;top:0;z-index:999;
+}
+.land-logo{display:flex;align-items:center;gap:10px;}
+.land-logo .icon{font-size:1.8rem;}
+.land-logo h1{font-size:1.5rem;color:var(--pink);font-style:italic;}
+.land-logo span{color:var(--gold);}
+.land-nav-links{display:flex;gap:30px;list-style:none;}
+.land-nav-links a{text-decoration:none;color:var(--dark);font-size:.92rem;transition:.2s;}
+.land-nav-links a:hover{color:var(--pink);}
+.nav-btns{display:flex;gap:12px;}
+.btn-outline{
+  padding:8px 20px;border:2px solid var(--pink);color:var(--pink);
+  background:transparent;border-radius:25px;font-size:.85rem;
+  transition:.2s;
+}
+.btn-outline:hover{background:var(--pink);color:white;}
+.btn-filled{
+  padding:8px 20px;background:linear-gradient(135deg,var(--pink),#ff6b9d);
+  color:white;border:none;border-radius:25px;font-size:.85rem;
+  box-shadow:0 4px 15px rgba(233,30,140,0.3);transition:.2s;
+}
+.btn-filled:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(233,30,140,0.4);}
+
+/* HERO */
+.hero{
+  background:linear-gradient(135deg,#fff0f6 0%,#fff5e6 50%,#fce4ec 100%);
+  padding:80px 60px;display:flex;align-items:center;
+  justify-content:space-between;gap:40px;flex-wrap:wrap;
+}
+.hero-text h2{
+  font-size:3rem;line-height:1.2;color:var(--dark);
+  font-style:italic;margin-bottom:15px;
+}
+.hero-text h2 span{color:var(--pink);}
+.hero-text p{font-size:1.1rem;color:var(--gray);max-width:500px;margin-bottom:30px;line-height:1.7;}
+.hero-btns{display:flex;gap:15px;flex-wrap:wrap;}
+.hero-img{font-size:10rem;animation:float 3s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-15px);}}
+
+/* STATS */
+.stats{
+  display:flex;justify-content:center;gap:60px;flex-wrap:wrap;
+  padding:40px 60px;background:white;
+  box-shadow:0 4px 20px rgba(0,0,0,0.05);
+}
+.stat-item{text-align:center;}
+.stat-item .num{font-size:2rem;font-weight:700;color:var(--pink);}
+.stat-item .lbl{font-size:.82rem;color:var(--gray);margin-top:4px;}
+
+/* SECTION TITLE */
+.sec-title{text-align:center;margin-bottom:40px;}
+.sec-title h2{font-size:2rem;color:var(--dark);font-style:italic;}
+.sec-title h2 span{color:var(--pink);}
+.sec-title p{color:var(--gray);margin-top:8px;font-size:.9rem;}
+.divider{width:60px;height:3px;background:linear-gradient(90deg,var(--pink),var(--gold));
+  margin:12px auto;border-radius:2px;}
+
+/* HALLS SECTION */
+.halls-section{padding:60px;}
+.halls-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:25px;
+}
+.hall-card{
+  background:white;border-radius:20px;overflow:hidden;
+  box-shadow:0 4px 20px rgba(0,0,0,0.08);
+  transition:transform .3s,box-shadow .3s;
+}
+.hall-card:hover{transform:translateY(-6px);box-shadow:0 12px 35px rgba(233,30,140,0.15);}
+.hall-img{
+  height:200px;display:flex;align-items:center;justify-content:center;
+  font-size:5rem;position:relative;overflow:hidden;
+}
+.hall-img img{width:100%;height:100%;object-fit:cover;position:absolute;}
+.hall-img .emoji-bg{font-size:5rem;z-index:1;}
+.hall-badge{
+  position:absolute;top:12px;right:12px;
+  background:var(--pink);color:white;
+  padding:4px 12px;border-radius:20px;font-size:.75rem;z-index:2;
+}
+.hall-info{padding:20px;}
+.hall-info h3{font-size:1.1rem;color:var(--dark);margin-bottom:6px;}
+.hall-meta{display:flex;gap:15px;flex-wrap:wrap;margin-bottom:12px;}
+.hall-meta span{font-size:.8rem;color:var(--gray);display:flex;align-items:center;gap:4px;}
+.hall-price{font-size:1.2rem;font-weight:700;color:var(--pink);}
+.hall-price span{font-size:.8rem;color:var(--gray);font-weight:400;}
+.hall-book-btn{
+  width:100%;padding:10px;margin-top:12px;
+  background:linear-gradient(135deg,var(--pink),#ff6b9d);
+  color:white;border:none;border-radius:12px;font-size:.88rem;
+  transition:.2s;
+}
+.hall-book-btn:hover{opacity:.9;}
+
+/* EVENTS SECTION */
+.events-section{padding:60px;background:white;}
+.events-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:25px;}
+.event-card{
+  background:var(--soft);border:1px solid var(--border);
+  border-radius:20px;padding:25px;
+  transition:transform .3s,box-shadow .3s;
+  position:relative;overflow:hidden;
+}
+.event-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--pink),var(--gold));
+}
+.event-card:hover{transform:translateY(-5px);box-shadow:0 10px 30px rgba(233,30,140,0.12);}
+.event-icon{font-size:2.5rem;margin-bottom:12px;}
+.event-card h3{font-size:1.1rem;color:var(--dark);margin-bottom:8px;}
+.event-card p{font-size:.85rem;color:var(--gray);line-height:1.6;margin-bottom:15px;}
+.event-tags{display:flex;gap:8px;flex-wrap:wrap;}
+.tag{
+  background:var(--pink-light);color:var(--pink);
+  padding:4px 12px;border-radius:20px;font-size:.75rem;
+}
+.event-date{
+  display:flex;align-items:center;gap:6px;
+  font-size:.8rem;color:var(--gold);font-weight:600;margin-top:12px;
+}
+
+/* TESTIMONIALS */
+.test-section{padding:60px;background:linear-gradient(135deg,#fff0f6,#fff5e6);}
+.test-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+.test-card{
+  background:white;border-radius:16px;padding:25px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.07);
+}
+.test-stars{color:#ffd700;font-size:1.1rem;margin-bottom:10px;}
+.test-text{font-size:.88rem;color:var(--gray);line-height:1.6;font-style:italic;margin-bottom:15px;}
+.test-author{display:flex;align-items:center;gap:10px;}
+.test-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--gold));
+  display:flex;align-items:center;justify-content:center;color:white;font-weight:700;}
+.test-name{font-size:.88rem;font-weight:600;}
+.test-date{font-size:.75rem;color:var(--gray);}
+
+/* FOOTER */
+.land-footer{
+  background:var(--dark);color:#ccc;padding:40px 60px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;
+}
+.footer-brand h3{color:var(--pink);font-size:1.3rem;font-style:italic;margin-bottom:8px;}
+.footer-brand p{font-size:.82rem;line-height:1.6;}
+.footer-links h4{color:white;margin-bottom:12px;font-size:.92rem;}
+.footer-links ul{list-style:none;}
+.footer-links li{font-size:.82rem;margin-bottom:8px;color:#aaa;cursor:pointer;}
+.footer-links li:hover{color:var(--pink);}
+.footer-copy{
+  text-align:center;padding:15px;background:#110508;
+  font-size:.78rem;color:#666;
+}
+
+/* =============================
+   MODALS (Login/Register)
+   ============================= */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.6);
+  display:flex;align-items:center;justify-content:center;
+  z-index:9999;backdrop-filter:blur(4px);
+}
+.modal-box{
+  background:white;border-radius:24px;padding:40px;
+  width:100%;max-width:420px;position:relative;
+  box-shadow:0 20px 60px rgba(0,0,0,0.3);
+  animation:slideUp .3s ease;
+}
+@keyframes slideUp{from{transform:translateY(30px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.modal-close{
+  position:absolute;top:15px;right:20px;background:none;
+  border:none;font-size:1.4rem;color:var(--gray);cursor:pointer;
+}
+.modal-title{text-align:center;margin-bottom:25px;}
+.modal-title .icon{font-size:2.5rem;}
+.modal-title h2{font-size:1.4rem;color:var(--dark);margin-top:8px;}
+.modal-title p{font-size:.82rem;color:var(--gray);}
+.form-group{margin-bottom:18px;}
+.form-group label{display:block;font-size:.82rem;color:var(--dark);margin-bottom:6px;font-weight:600;}
+.form-group input,.form-group select{
+  width:100%;padding:12px 15px;border:1.5px solid var(--border);
+  border-radius:10px;font-size:.9rem;transition:.2s;
+}
+.form-group input:focus,.form-group select:focus{border-color:var(--pink);}
+.form-submit{
+  width:100%;padding:13px;background:linear-gradient(135deg,var(--pink),#ff6b9d);
+  color:white;border:none;border-radius:12px;font-size:.95rem;
+  font-weight:600;margin-top:5px;transition:.2s;
+}
+.form-submit:hover{opacity:.9;transform:translateY(-1px);}
+.form-switch{text-align:center;margin-top:15px;font-size:.83rem;color:var(--gray);}
+.form-switch a{color:var(--pink);cursor:pointer;text-decoration:none;font-weight:600;}
+.form-error{color:#e53e3e;font-size:.8rem;margin-top:5px;}
+.form-success{color:#38a169;font-size:.8rem;margin-top:5px;}
+
+/* =============================
+   USER PORTAL
+   ============================= */
+#user-portal{min-height:100vh;background:var(--soft);}
+.portal-header{
+  background:white;padding:15px 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 2px 15px rgba(0,0,0,0.08);
+  position:sticky;top:0;z-index:100;
+}
+.portal-logo{display:flex;align-items:center;gap:8px;}
+.portal-logo span{font-size:1.4rem;color:var(--pink);font-style:italic;font-weight:700;}
+.portal-user{display:flex;align-items:center;gap:15px;}
+.user-avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--pink),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  color:white;font-weight:700;font-size:.9rem;
+}
+.logout-btn{
+  padding:7px 18px;background:none;border:1.5px solid var(--pink);
+  color:var(--pink);border-radius:20px;font-size:.82rem;transition:.2s;
+}
+.logout-btn:hover{background:var(--pink);color:white;}
+
+/* PORTAL TABS */
+.portal-tabs{
+  display:flex;gap:5px;padding:20px 40px 0;
+  border-bottom:2px solid var(--border);background:white;
+  overflow-x:auto;
+}
+.p-tab{
+  padding:10px 22px;background:none;border:none;
+  font-size:.88rem;color:var(--gray);border-bottom:3px solid transparent;
+  margin-bottom:-2px;transition:.2s;white-space:nowrap;
+}
+.p-tab.active,.p-tab:hover{color:var(--pink);border-bottom-color:var(--pink);}
+
+.portal-content{padding:30px 40px;}
+
+/* BOOKING FORM */
+.booking-form-wrap{
+  background:white;border-radius:20px;padding:35px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.07);max-width:700px;
+}
+.booking-form-wrap h3{font-size:1.3rem;color:var(--dark);margin-bottom:25px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+.form-group textarea{
+  width:100%;padding:12px 15px;border:1.5px solid var(--border);
+  border-radius:10px;font-size:.9rem;resize:vertical;min-height:80px;
+}
+.form-group textarea:focus{border-color:var(--pink);}
+
+/* MY BOOKINGS TABLE */
+.bookings-table-wrap{
+  background:white;border-radius:20px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.07);overflow:hidden;
+}
+.bookings-table-wrap h3{padding:20px 25px;border-bottom:1px solid var(--border);font-size:1.1rem;}
+table{width:100%;border-collapse:collapse;}
+th{
+  background:var(--pink-light);color:var(--pink);
+  padding:13px 20px;text-align:left;font-size:.82rem;
+  text-transform:uppercase;letter-spacing:.5px;
+}
+td{padding:13px 20px;font-size:.88rem;border-bottom:1px solid #f9e0ec;color:var(--dark);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:#fff5f8;}
+.status-badge{
+  padding:4px 12px;border-radius:20px;font-size:.75rem;font-weight:600;
+}
+.status-badge.pending{background:#fff3cd;color:#856404;}
+.status-badge.confirmed{background:#d1fae5;color:#065f46;}
+.status-badge.cancelled{background:#fee2e2;color:#991b1b;}
+
+/* PROFILE */
+.profile-wrap{
+  background:white;border-radius:20px;padding:35px;
+  max-width:500px;box-shadow:0 4px 20px rgba(0,0,0,0.07);
+}
+.profile-wrap h3{margin-bottom:25px;font-size:1.2rem;}
+.profile-avatar-lg{
+  width:80px;height:80px;border-radius:50%;
+  background:linear-gradient(135deg,var(--pink),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  color:white;font-size:2rem;font-weight:700;margin:0 auto 25px;
+}
+
+/* =============================
+   ADMIN PORTAL
+   ============================= */
+#admin-portal{display:flex;min-height:100vh;}
+
+/* ADMIN SIDEBAR */
+.admin-sidebar{
+  width:250px;background:#1a0a0f;color:white;
+  display:flex;flex-direction:column;position:fixed;
+  height:100vh;overflow-y:auto;z-index:100;
+}
+.admin-brand{
+  padding:25px 20px;border-bottom:1px solid #3d1a2a;
+  display:flex;align-items:center;gap:10px;
+}
+.admin-brand .icon{font-size:1.8rem;}
+.admin-brand h2{font-size:1rem;color:var(--pink);font-style:italic;}
+.admin-brand small{color:#aaa;font-size:.72rem;}
+.admin-nav{flex:1;padding:15px 0;}
+.admin-nav-item{
+  display:flex;align-items:center;gap:12px;
+  padding:13px 22px;color:#bbb;font-size:.88rem;
+  cursor:pointer;transition:.2s;border-left:3px solid transparent;
+}
+.admin-nav-item:hover,.admin-nav-item.active{
+  background:#2d0f1f;color:var(--pink);border-left-color:var(--pink);
+}
+.admin-nav-item .nav-icon{font-size:1.1rem;}
+.admin-foot{
+  padding:20px;border-top:1px solid #3d1a2a;
+  font-size:.75rem;color:#666;
+}
+.admin-foot .admin-user{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.admin-foot .a-avatar{
+  width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(135deg,var(--pink),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  color:white;font-size:.8rem;font-weight:700;
+}
+
+/* ADMIN MAIN */
+.admin-main{margin-left:250px;flex:1;display:flex;flex-direction:column;}
+.admin-topbar{
+  background:white;padding:15px 30px;
+  display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 2px 10px rgba(0,0,0,0.06);
+  position:sticky;top:0;z-index:99;
+}
+.admin-topbar h2{font-size:1.1rem;color:var(--dark);}
+.admin-topbar .breadcrumb{font-size:.78rem;color:var(--gray);margin-top:2px;}
+.topbar-right{display:flex;align-items:center;gap:12px;}
+.a-logout-btn{
+  padding:7px 18px;background:var(--pink);color:white;
+  border:none;border-radius:20px;font-size:.82rem;
+}
+
+/* ADMIN CONTENT */
+.admin-content{padding:25px 30px;background:var(--soft);flex:1;}
+
+/* STATS CARDS */
+.a-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px;margin-bottom:28px;}
+.a-stat-card{
+  background:white;border-radius:16px;padding:22px;
+  box-shadow:0 3px 15px rgba(0,0,0,0.06);
+  border-left:4px solid;transition:.2s;
+}
+.a-stat-card:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(0,0,0,0.1);}
+.a-stat-card.pink{border-color:var(--pink);}
+.a-stat-card.gold{border-color:var(--gold);}
+.a-stat-card.green{border-color:#00c853;}
+.a-stat-card.blue{border-color:#0288d1;}
+.a-stat-icon{font-size:1.8rem;margin-bottom:8px;}
+.a-stat-num{font-size:1.8rem;font-weight:700;color:var(--dark);}
+.a-stat-lbl{font-size:.78rem;color:var(--gray);margin-top:3px;}
+
+/* ADMIN SECTION */
+.a-section{background:white;border-radius:16px;padding:25px;margin-bottom:25px;box-shadow:0 3px 15px rgba(0,0,0,0.06);}
+.a-section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px;}
+.a-section-header h3{font-size:1.05rem;color:var(--dark);}
+.a-btn{
+  padding:9px 20px;background:linear-gradient(135deg,var(--pink),#ff6b9d);
+  color:white;border:none;border-radius:10px;font-size:.83rem;
+  transition:.2s;display:flex;align-items:center;gap:6px;
+}
+.a-btn:hover{opacity:.9;}
+.a-btn.gold-btn{background:linear-gradient(135deg,var(--gold),#e6c75c);}
+.a-btn.red-btn{background:linear-gradient(135deg,#e53e3e,#f56565);}
+
+/* HALL ADMIN GRID */
+.a-hall-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;}
+.a-hall-card{
+  border:1px solid var(--border);border-radius:14px;overflow:hidden;
+  transition:.2s;
+}
+.a-hall-card:hover{box-shadow:0 6px 20px rgba(233,30,140,0.1);}
+.a-hall-thumb{
+  height:160px;background:linear-gradient(135deg,#fce4ec,#fff3e0);
+  display:flex;align-items:center;justify-content:center;font-size:4rem;
+  position:relative;overflow:hidden;
+}
+.a-hall-thumb img{width:100%;height:100%;object-fit:cover;position:absolute;}
+.a-hall-body{padding:15px;}
+.a-hall-body h4{font-size:.95rem;margin-bottom:6px;}
+.a-hall-meta{font-size:.78rem;color:var(--gray);margin-bottom:10px;}
+.a-hall-actions{display:flex;gap:8px;}
+.a-icon-btn{
+  padding:6px 14px;border:none;border-radius:8px;
+  font-size:.78rem;cursor:pointer;transition:.2s;
+}
+.edit-btn{background:#e3f2fd;color:#1565c0;}
+.del-btn{background:#fce4ec;color:var(--pink);}
+.edit-btn:hover{background:#1565c0;color:white;}
+.del-btn:hover{background:var(--pink);color:white;}
+
+/* EVENT ADMIN TABLE */
+.a-event-table{width:100%;border-collapse:collapse;}
+.a-event-table th{
+  background:var(--pink-light);color:var(--pink);
+  padding:12px 15px;text-align:left;font-size:.8rem;
+  text-transform:uppercase;letter-spacing:.5px;
+}
+.a-event-table td{
+  padding:12px 15px;font-size:.85rem;
+  border-bottom:1px solid #f9e0ec;
+}
+.a-event-table tr:hover td{background:#fff5f8;}
+
+/* BOOKINGS ADMIN */
+.bookings-filter{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
+.filter-btn{
+  padding:7px 16px;border:1.5px solid var(--border);background:white;
+  border-radius:20px;font-size:.8rem;color:var(--gray);transition:.2s;
+}
+.filter-btn.active,.filter-btn:hover{border-color:var(--pink);color:var(--pink);background:var(--pink-light);}
+
+/* USERS TABLE */
+.users-table{width:100%;border-collapse:collapse;}
+.users-table th{
+  background:var(--pink-light);color:var(--pink);
+  padding:12px 15px;font-size:.8rem;text-align:left;
+  text-transform:uppercase;letter-spacing:.5px;
+}
+.users-table td{padding:12px 15px;font-size:.85rem;border-bottom:1px solid #f9e0ec;}
+.users-table tr:hover td{background:#fff5f8;}
+
+/* PASSWORD CHANGE */
+.pwd-form{max-width:420px;}
+.pwd-strength{height:5px;border-radius:3px;margin-top:6px;background:#eee;overflow:hidden;}
+.pwd-strength-fill{height:100%;border-radius:3px;transition:width .3s,background .3s;}
+
+/* ADD MODAL */
+.add-modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.6);
+  display:flex;align-items:center;justify-content:center;
+  z-index:9999;backdrop-filter:blur(4px);
+}
+.add-modal-box{
+  background:white;border-radius:20px;padding:35px;
+  width:100%;max-width:520px;max-height:90vh;
+  overflow-y:auto;position:relative;
+  animation:slideUp .3s ease;
+}
+.add-modal-box h3{font-size:1.2rem;margin-bottom:22px;color:var(--dark);}
+.upload-area{
+  border:2px dashed var(--border);border-radius:12px;
+  padding:30px;text-align:center;cursor:pointer;
+  transition:.2s;background:var(--soft);
+}
+.upload-area:hover{border-color:var(--pink);background:#fff0f5;}
+.upload-area .u-icon{font-size:2.5rem;margin-bottom:8px;}
+.upload-area p{font-size:.85rem;color:var(--gray);}
+.preview-img{
+  width:100%;max-height:180px;object-fit:cover;
+  border-radius:10px;margin-top:10px;
+}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:30px;right:30px;
+  background:#1a0a0f;color:white;padding:14px 22px;
+  border-radius:12px;font-size:.88rem;z-index:99999;
+  transform:translateY(100px);opacity:0;
+  transition:.3s;display:flex;align-items:center;gap:10px;
+}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast.success{border-left:4px solid #00c853;}
+.toast.error{border-left:4px solid #f44336;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .land-nav{padding:15px 20px;}
+  .land-nav-links{display:none;}
+  .hero{padding:40px 20px;}
+  .hero-text h2{font-size:2rem;}
+  .halls-section,.events-section,.test-section{padding:40px 20px;}
+  .stats{gap:30px;padding:30px 20px;}
+  .land-footer{padding:30px 20px;}
+  .admin-sidebar{width:0;overflow:hidden;}
+  .admin-main{margin-left:0;}
+  .portal-content{padding:15px 20px;}
+  .form-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== TOAST ========== -->
+<div class="toast" id="toast">✅ <span id="toast-msg"></span></div>
+
+<!-- ========== LANDING PAGE ========== -->
+<div id="landing">
+  <nav class="land-nav">
+    <div class="land-logo">
+      <div class="icon">💍</div>
+      <h1>Wedding<span>Bliss</span></h1>
+    </div>
+    <ul class="land-nav-links">
+      <li><a href="#halls-sec">Halls</a></li>
+      <li><a href="#events-sec">Events</a></li>
+      <li><a href="#test-sec">Reviews</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <div class="nav-btns">
+      <button class="btn-outline" onclick="openModal('login-modal')">User Login</button>
+      <button class="btn-filled" onclick="openModal('admin-login-modal')">Admin Login</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <h2>Your Dream <span>Wedding</span><br/>Starts Here 💕</h2>
+      <p>Discover breathtaking halls, curated wedding events, and complete planning services. Let us make your special day truly unforgettable.</p>
+      <div class="hero-btns">
+        <button class="btn-filled" onclick="openModal('login-modal')">🌸 Explore & Book</button>
+        <button class="btn-outline" onclick="document.getElementById('halls-sec').scrollIntoView({behavior:'smooth'})">View Halls</button>
+      </div>
+    </div>
+    <div class="hero-img">💒</div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-item"><div class="num">250+</div><div class="lbl">Weddings Planned</div></div>
+    <div class="stat-item"><div class="num">18</div><div class="lbl">Premium Halls</div></div>
+    <div class="stat-item"><div class="num">50+</div><div class="lbl">Event Packages</div></div>
+    <div class="stat-item"><div class="num">98%</div><div class="lbl">Happy Couples</div></div>
+    <div class="stat-item"><div class="num">12</div><div class="lbl">Years Experience</div></div>
+  </div>
+
+  <!-- HALLS SECTION -->
+  <section class="halls-section" id="halls-sec">
+    <div class="sec-title">
+      <h2>✨ Our Premium <span>Wedding Halls</span></h2>
+      <div class="divider"></div>
+      <p>Choose from our collection of exquisitely decorated wedding venues</p>
+    </div>
+    <div class="halls-grid" id="landing-halls-grid">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- EVENTS SECTION -->
+  <section class="events-section" id="events-sec">
+    <div class="sec-title">
+      <h2>🎊 Wedding <span>Event Packages</span></h2>
+      <div class="divider"></div>
+      <p>Complete packages tailored for your perfect celebration</p>
+    </div>
+    <div class="events-grid" id="landing-events-grid">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="test-section" id="test-sec">
+    <div class="sec-title">
+      <h2>💌 What Couples <span>Say About Us</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-text">"WeddingBliss made our dream wedding come true! Every detail was perfect — from the hall decoration to the catering. Truly magical!"</div>
+        <div class="test-author"><div class="test-avatar">SA</div><div><div class="test-name">Sarah & Alex</div><div class="test-date">March 2025</div></div></div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-text">"The booking process was so smooth and the staff was incredibly supportive. The Rosewood Hall was absolutely breathtaking!"</div>
+        <div class="test-author"><div class="test-avatar">PM</div><div><div class="test-name">Priya & Mihail</div><div class="test-date">January 2025</div></div></div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★☆</div>
+        <div class="test-text">"Excellent service and beautiful venues. Our guests couldn't stop complimenting the venue. Will highly recommend to everyone!"</div>
+        <div class="test-author"><div class="test-avatar">JL</div><div><div class="test-name">James & Lily</div><div class="test-date">February 2025</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="land-footer">
+    <div class="footer-brand">
+      <h3>💍 WeddingBliss</h3>
+      <p>Making every wedding day<br/>an unforgettable memory.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li>Browse Halls</li><li>Event Packages</li>
+        <li>Book a Venue</li><li>Photo Gallery</li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Support</h4>
+      <ul>
+        <li>Contact Us</li><li>FAQs</li>
+        <li>Terms of Service</li><li>Privacy Policy</li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Contact</h4>
+      <ul>
+        <li>📞 +1 800-WEDDING</li>
+        <li>📧 hello@weddingbliss.com</li>
+        <li>📍 123 Blossom Lane, NY</li>
+      </ul>
+    </div>
+  </footer>
+  <div class="footer-copy">© 2025 WeddingBliss. All rights reserved. Made with 💕</div>
+</div>
+
+<!-- ========== USER LOGIN MODAL ========== -->
+<div class="modal-overlay hidden" id="login-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('login-modal')">✕</button>
+    <div class="modal-title">
+      <div class="icon">💌</div>
+      <h2>Welcome Back!</h2>
+      <p>Sign in to your account</p>
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" id="login-email" placeholder="your@email.com"/>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="login-pwd" placeholder="••••••••"/>
+      <div class="form-error hidden" id="login-err">Invalid email or password.</div>
+    </div>
+    <button class="form-submit" onclick="doUserLogin()">Sign In 🌸</button>
+    <div class="form-switch">Don't have an account? <a onclick="switchModal('login-modal','register-modal')">Register here</a></div>
+  </div>
+</div>
+
+<!-- ========== USER REGISTER MODAL ========== -->
+<div class="modal-overlay hidden" id="register-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('register-modal')">✕</button>
+    <div class="modal-title">
+      <div class="icon">🌸</div>
+      <h2>Create Account</h2>
+      <p>Start planning your dream wedding</p>
+    </div>
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="reg-name" placeholder="Your full name"/>
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" id="reg-email" placeholder="your@email.com"/>
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" id="reg-phone" placeholder="+1 234 567 8900"/>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="reg-pwd" placeholder="Min. 6 characters"/>
+    </div>
+    <div class="form-error hidden" id="reg-err"></div>
+    <button class="form-submit" onclick="doRegister()">Create Account 💕</button>
+    <div class="form-switch">Already have an account? <a onclick="switchModal('register-modal','login-modal')">Sign in</a></div>
+  </div>
+</div>
+
+<!-- ========== ADMIN LOGIN MODAL ========== -->
+<div class="modal-overlay hidden" id="admin-login-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('admin-login-modal')">✕</button>
+    <div class="modal-title">
+      <div class="icon">🔐</div>
+      <h2>Admin Portal</h2>
+      <p>Authorized personnel only</p>
+    </div>
+    <div class="form-group">
+      <label>Admin Email</label>
+      <input type="email" id="adm-email" placeholder="admin@weddingbliss.com"/>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="adm-pwd" placeholder="••••••••"/>
+      <div class="form-error hidden" id="adm-err">Invalid admin credentials.</div>
+    </div>
+    <button class="form-submit" onclick="doAdminLogin()">Admin Sign In 🔐</button>
+    <p style="text-align:center;font-size:.75rem;color:#aaa;margin-top:10px;">
+      Demo: admin@weddingbliss.com / admin123
+    </p>
+  </div>
+</div>
+
+<!-- ========== USER PORTAL ========== -->
+<div id="user-portal" class="hidden">
+  <header class="portal-header">
+    <div class="portal-logo"><span>💍 WeddingBliss</span></div>
+    <div class="portal-user">
+      <div class="user-avatar" id="user-av">U</div>
+      <span id="user-name-display" style="font-size:.88rem;font-weight:600;"></span>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </header>
+  <div class="portal-tabs">
+    <button class="p-tab active" onclick="showPortalTab('halls-tab',this)">🏛️ Halls</button>
+    <button class="p-tab" onclick="showPortalTab('events-tab',this)">🎊 Events</button>
+    <button class="p-tab" onclick="showPortalTab('book-tab',this)">📋 Book a Venue</button>
+    <button class="p-tab" onclick="showPortalTab('mybookings-tab',this)">📅 My Bookings</button>
+    <button class="p-tab" onclick="showPortalTab('profile-tab',this)">👤 Profile</button>
+  </div>
+  <div class="portal-content">
+    <!-- Halls Tab -->
+    <div id="halls-tab">
+      <div class="sec-title" style="text-align:left;margin-bottom:20px;">
+        <h2 style="font-size:1.3rem;">🏛️ Available <span>Wedding Halls</span></h2>
+      </div>
+      <div class="halls-grid" id="user-halls-grid"></div>
+    </div>
+    <!-- Events Tab -->
+    <div id="events-tab" class="hidden">
+      <div class="sec-title" style="text-align:left;margin-bottom:20px;">
+        <h2 style="font-size:1.3rem;">🎊 Available <span>Event Packages</span></h2>
+      </div>
+      <div class="events-grid" id="user-events-grid"></div>
+    </div>
+    <!-- Book Tab -->
+    <div id="book-tab" class="hidden">
+      <div class="booking-form-wrap">
+        <h3>📋 Book a Wedding Venue</h3>
+        <div class="form-group">
+          <label>Select Hall</label>
+          <select id="book-hall"></select>
+        </div>
+        <div class="form-group">
+          <label>Select Event Package</label>
+          <select id="book-event"></select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Wedding Date</label>
+            <input type="date" id="book-date"/>
+          </div>
+          <div class="form-group">
+            <label>Number of Guests</label>
+            <input type="number" id="book-guests" placeholder="e.g. 200"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Bride & Groom Names</label>
+          <input type="text" id="book-couple" placeholder="e.g. Emma & James"/>
+        </div>
+        <div class="form-group">
+          <label>Special Requests</label>
+          <textarea id="book-notes" placeholder="Any special requirements..."></textarea>
+        </div>
+        <button class="form-submit" onclick="submitBooking()">💕 Confirm Booking</button>
+      </div>
+    </div>
+    <!-- My Bookings Tab -->
+    <div id="mybookings-tab" class="hidden">
+      <div class="bookings-table-wrap">
+        <h3>📅 My Bookings</h3>
+        <table>
+          <thead><tr><th>Couple</th><th>Hall</th><th>Event</th><th>Date</th><th>Guests</th><th>Status</th></tr></thead>
+          <tbody id="user-bookings-body"></tbody>
+        </table>
+      </div>
+    </div>
+    <!-- Profile Tab -->
+    <div id="profile-tab" class="hidden">
+      <div class="profile-wrap">
+        <div class="profile-avatar-lg" id="profile-av-lg">U</div>
+        <h3>👤 My Profile</h3>
+        <div class="form-group"><label>Full Name</label><input type="text" id="prof-name"/></div>
+        <div class="form-group"><label>Email Address</label><input type="email" id="prof-email" readonly style="background:#f5f5f5;color:#999;"/></div>
+        <div class="form-group"><label>Phone</label><input type="tel" id="prof-phone"/></div>
+        <div style="margin-top:10px;border-top:1px solid var(--border);padding-top:20px;">
+          <h4 style="margin-bottom:15px;font-size:.95rem;">🔑 Change Password</h4>
+          <div class="form-group"><label>Current Password</label><input type="password" id="u-cur-pwd" placeholder="••••••••"/></div>
+          <div class="form-group"><label>New Password</label><input type="password" id="u-new-pwd" placeholder="••••••••"/></div>
+          <div class="form-group"><label>Confirm New Password</label><input type="password" id="u-conf-pwd" placeholder="••••••••"/></div>
+        </div>
+        <button class="form-submit" onclick="saveProfile()">💾 Save Changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ADMIN PORTAL ========== -->
+<div id="admin-portal" class="hidden">
+  <aside class="admin-sidebar">
+    <div class="admin-brand"><div class="icon">💍</div><div><h2>WeddingBliss</h2><small>Admin Panel</small></div></div>
+    <nav class="admin-nav">
+      <div class="admin-nav-item active" onclick="showAdminTab('a-dashboard',this)"><span class="nav-icon">📊</span> Dashboard</div>
+      <div class="admin-nav-item" onclick="showAdminTab('a-halls',this)"><span class="nav-icon">🏛️</span> Manage Halls</div>
+      <div class="admin-nav-item" onclick="showAdminTab('a-events',this)"><span class="nav-icon">🎊</span> Manage Events</div>
+      <div class="admin-nav-item" onclick="showAdminTab('a-bookings',this)"><span class="nav-icon">📅</span> Bookings</div>
+      <div class="admin-nav-item" onclick="showAdminTab('a-users',this)"><span class="nav-icon">👥</span> Users</div>
+      <div class="admin-nav-item" onclick="showAdminTab('a-password',this)"><span class="nav-icon">🔑</span> Change Password</div>
+    </nav>
+    <div class="admin-foot">
+      <div class="admin-user"><div class="a-avatar">A</div><span>Admin</span></div>
+      <button class="logout-btn" onclick="logout()" style="width:100%;margin-top:5px;">Logout</button>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <div><h2 id="admin-page-title">Dashboard</h2><div class="breadcrumb" id="admin-breadcrumb">Admin › Dashboard</div></div>
+      <div class="topbar-right">
+        <span style="font-size:.82rem;color:var(--gray);">admin@weddingbliss.com</span>
+        <button class="a-logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="admin-content">
+      <!-- DASHBOARD -->
+      <div id="a-dashboard">
+        <div class="a-stats">
+          <div class="a-stat-card pink"><div class="a-stat-icon">🏛️</div><div class="a-stat-num" id="stat-halls">4</div><div class="a-stat-lbl">Total Halls</div></div>
+          <div class="a-stat-card gold"><div class="a-stat-icon">🎊</div><div class="a-stat-num" id="stat-events">4</div><div class="a-stat-lbl">Event Packages</div></div>
+          <div class="a-stat-card green"><div class="a-stat-icon">📅</div><div class="a-stat-num" id="stat-bookings">0</div><div class="a-stat-lbl">Total Bookings</div></div>
+          <div class="a-stat-card blue"><div class="a-stat-icon">👥</div><div class="a-stat-num" id="stat-users">0</div><div class="a-stat-lbl">Registered Users</div></div>
+        </div>
+        <div class="a-section">
+          <div class="a-section-header"><h3>📅 Recent Bookings</h3></div>
+          <table style="width:100%;border-collapse:collapse;">
+            <thead><tr><th style="background:var(--pink-light);color:var(--pink);padding:10px 15px;font-size:.8rem;text-align:left;">Couple</th><th style="background:var(--pink-light);color:var(--pink);padding:10px 15px;font-size:.8rem;text-align:left;">Hall</th><th style="background:var(--pink-light);color:var(--pink);padding:10px 15px;font-size:.8rem;text-align:left;">Date</th><th style="background:var(--pink-light);color:var(--pink);padding:10px 15px;font-size:.8rem;text-align:left;">Status</th></tr></thead>
+            <tbody id="dash-bookings-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- HALLS ADMIN -->
+      <div id="a-halls" class="hidden">
+        <div class="a-section">
+          <div class="a-section-header">
+            <h3>🏛️ Wedding Halls</h3>
+            <button class="a-btn" onclick="openAddModal('hall')">➕ Add New Hall</button>
+          </div>
+          <div class="a-hall-grid" id="admin-halls-grid"></div>
+        </div>
+      </div>
+
+      <!-- EVENTS ADMIN -->
+      <div id="a-events" class="hidden">
+        <div class="a-section">
+          <div class="a-section-header">
+            <h3>🎊 Event Packages</h3>
+            <button class="a-btn" onclick="openAddModal('event')">➕ Add New Event</button>
+          </div>
+          <table class="a-event-table" style="width:100%;border-collapse:collapse;">
+            <thead><tr><th>Icon</th><th>Event Name</th><th>Description</th><th>Date</th><th>Tags</th><th>Actions</th></tr></thead>
+            <tbody id="admin-events-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- BOOKINGS ADMIN -->
+      <div id="a-bookings" class="hidden">
+        <div class="a-section">
+          <div class="a-section-header"><h3>📅 All Bookings</h3></div>
+          <div class="bookings-filter">
+            <button class="filter-btn active" onclick="filterBookings('all',this)">All</button>
+            <button class="filter-btn" onclick="filterBookings('pending',this)">Pending</button>
+            <button class="filter-btn" onclick="filterBookings('confirmed',this)">Confirmed</button>
+            <button class="filter-btn" onclick="filterBookings('cancelled',this)">Cancelled</button>
+          </div>
+          <table style="width:100%;border-collapse:collapse;">
+            <thead><tr><th style="background:var(--pink-light);color:var(--pink);padding:10px 15px;font-size:.8rem;text-align:left;">Couple</th><th style="background:var(--pink-light);color:var(--pink);padding:10px 15px;font-size:.8rem;text-align:left;">User</th><th style="background:var(--pink-light);color:var(--pink);padding:10px 15px;font-size:.8rem;text-align:left;">Hall</th><th style="background:var(--pink-light);color:var(--pink);padding:10px 15px;font-size:.8rem;text-align:left;">Event</th><th style="background:var(--pink-light);color:var(--pink);padding:10px 15px;font-size:.8rem;text-align:left;">Date</th><th style="background:var(--pink-light);color:var(--pink);padding:10px 15px;font-size:.8rem;text-align:left;">Guests</th><th style="background:var(--pink-light);color:var(--pink);padding:10px 15px;font-size:.8rem;text-align:left;">Status</th><th style="background:var(--pink-light);color:var(--pink);padding:10px 15px;font-size:.8rem;text-align:left;">Actions</th></tr></thead>
+            <tbody id="admin-bookings-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- USERS ADMIN -->
+      <div id="a-users" class="hidden">
+        <div class="a-section">
+          <div class="a-section-header"><h3>👥 Registered Users</h3></div>
+          <table class="users-table">
+            <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Bookings</th><th>Joined</th></tr></thead>
+            <tbody id="admin-users-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CHANGE PASSWORD ADMIN -->
+      <div id="a-password" class="hidden">
+        <div class="a-section" style="max-width:450px;">
+          <h3 style="margin-bottom:22px;">🔑 Change Admin Password</h3>
+          <div class="form-group"><label>Current Password</label><input type="password" id="a-cur-pwd" placeholder="••••••••"/></div>
+          <div class="form-group">
+            <label>New Password</label>
+            <input type="password" id="a-new-pwd" placeholder="••••••••" oninput="checkPwdStrength(this.value)"/>
+            <div class="pwd-strength"><div class="pwd-strength-fill" id="pwd-fill"></div></div>
+            <small id="pwd-hint" style="font-size:.75rem;color:var(--gray);margin-top:4px;display:block;"></small>
+          </div>
+          <div class="form-group"><label>Confirm New Password</label><input type="password" id="a-conf-pwd" placeholder="••••••••"/></div>
+          <div class="form-error hidden" id="pwd-err"></div>
+          <button class="form-submit a-btn" style="width:100%;margin-top:5px;" onclick="changeAdminPwd()">🔒 Update Password</button>
+        </div>
+      </div>
+
+    </div><!-- admin-content -->
+  </div><!-- admin-main -->
+</div><!-- admin-portal -->
+
+<!-- ========== ADD HALL/EVENT MODAL ========== -->
+<div class="add-modal-overlay hidden" id="add-modal">
+  <div class="add-modal-box">
+    <button class="modal-close" onclick="closeAddModal()" style="position:absolute;top:12px;right:18px;background:none;border:none;font-size:1.4rem;cursor:pointer;color:#666;">✕</button>
+    <h3 id="add-modal-title">Add New Hall</h3>
+    <div id="add-hall-form">
+      <div class="form-group"><label>Hall Name</label><input type="text" id="h-name" placeholder="e.g. Rosewood Ballroom"/></div>
+      <div class="form-row">
+        <div class="form-group"><label>Capacity</label><input type="number" id="h-cap" placeholder="e.g. 500"/></div>
+        <div class="form-group"><label>Price / Day (₹)</label><input type="number" id="h-price" placeholder="e.g. 150000"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Location</label><input type="text" id="h-loc" placeholder="City, State"/></div>
+        <div class="form-group"><label>Status</label>
+          <select id="h-status"><option>Available</option><option>Booked</option><option>Maintenance</option></select>
+        </div>
+      </div>
+      <div class="form-group"><label>Hall Image URL (optional)</label><input type="url" id="h-img" placeholder="https://..."/></div>
+      <div class="form-group"><label>Description</label><textarea id="h-desc" placeholder="Describe the hall features..."></textarea></div>
+      <button class="form-submit" onclick="saveHall()">💾 Save Hall</button>
+    </div>
+    <div id="add-event-form" class="hidden">
+      <div class="form-group"><label>Event Name</label><input type="text" id="e-name" placeholder="e.g. Royal Wedding Package"/></div>
+      <div class="form-group"><label>Event Icon (emoji)</label><input type="text" id="e-icon" placeholder="e.g. 👑 or 🌸"/></div>
+      <div class="form-row">
+        <div class="form-group"><label>Event Date</label><input type="date" id="e-date"/></div>
+        <div class="form-group"><label>Price (₹)</label><input type="number" id="e-price" placeholder="e.g. 80000"/></div>
+      </div>
+      <div class="form-group"><label>Description</label><textarea id="e-desc" placeholder="Describe the event package..."></textarea></div>
+      <div class="form-group"><label>Tags (comma separated)</label><input type="text" id="e-tags" placeholder="e.g. Photography, Catering, Decor"/></div>
+      <button class="form-submit" onclick="saveEvent()">💾 Save Event</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== DATA STORE =====
+let DB = {
+  users:[],
+  halls:[
+    {id:1,name:'Rosewood Grand Ballroom',capacity:600,price:180000,location:'Mumbai, MH',status:'Available',img:'',desc:'Luxurious ballroom with crystal chandeliers and rose-gold decor.',emoji:'🌹'},
+    {id:2,name:'Crystal Palace Hall',capacity:400,price:120000,location:'Delhi, DL',status:'Available',img:'',desc:'Sparkling crystal-themed venue with state-of-the-art lighting.',emoji:'💎'},
+    {id:3,name:'Garden Paradise Venue',capacity:300,price:95000,location:'Bangalore, KA',status:'Available',img:'',desc:'Beautiful outdoor garden venue with lush greenery and floral arches.',emoji:'🌿'},
+    {id:4,name:'Royal Heritage Manor',capacity:800,price:250000,location:'Jaipur, RJ',status:'Booked',img:'',desc:'Historic manor with Rajputana architecture and royal interiors.',emoji:'👑'},
+  ],
+  events:[
+    {id:1,name:'Classic Romance Package',icon:'🌹',desc:'Full-day wedding with floral decor, catering, photography & DJ.',date:'2025-08-15',price:75000,tags:['Photography','Catering','Decor','DJ']},
+    {id:2,name:'Royal Grand Celebration',icon:'👑',desc:'Premium 2-day event with royal decor, valet, honeymoon suite.',date:'2025-09-20',price:150000,tags:['Royal Decor','Valet','Suite','Live Band']},
+    {id:3,name:'Garden Dream Wedding',icon:'🌸',desc:'Outdoor garden ceremony with floral canopy, organic catering.',date:'2025-10-05',price:60000,tags:['Outdoor','Floral','Organic Food']},
+    {id:4,name:'Intimate Bliss Package',icon:'💕',desc:'Small intimate wedding (up to 80 guests) with premium styling.',date:'2025-11-12',price:45000,tags:['Intimate','Styling','Photography']},
+  ],
+  bookings:[],
+  adminPwd:'admin123',
+  nextHallId:5,
+  nextEventId:5,
+};
+let currentUser=null;
+let currentRole=null;
+let editModalType=null;
+let editId=null;
+
+// ===== UTILS =====
+function showToast(msg,type='success'){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  t.className='toast show '+(type==='error'?'error':'success');
+  setTimeout(()=>t.className='toast',3000);
+}
+function openModal(id){document.getElementById(id).classList.remove('hidden');}
+function closeModal(id){document.getElementById(id).classList.add('hidden');}
+function switchModal(a,b){closeModal(a);openModal(b);}
+function show(id){document.getElementById(id).classList.remove('hidden');}
+function hide(id){document.getElementById(id).classList.add('hidden');}
+
+// ===== AUTH =====
+function doRegister(){
+  const name=document.getElementById('reg-name').value.trim();
+  const email=document.getElementById('reg-email').value.trim();
+  const phone=document.getElementById('reg-phone').value.trim();
+  const pwd=document.getElementById('reg-pwd').value;
+  const err=document.getElementById('reg-err');
+  if(!name||!email||!pwd){err.textContent='Please fill all required fields.';err.classList.remove('hidden');return;}
+  if(pwd.length<6){err.textContent='Password must be at least 6 characters.';err.classList.remove('hidden');return;}
+  if(DB.users.find(u=>u.email===email)){err.textContent='Email already registered.';err.classList.remove('hidden');return;}
+  DB.users.push({id:DB.users.length+1,name,email,phone,pwd,joined:new Date().toLocaleDateString()});
+  err.classList.add('hidden');
+  closeModal('register-modal');
+  showToast('Account created! Please log in. 🌸');
+  openModal('login-modal');
+}
+
+function doUserLogin(){
+  const email=document.getElementById('login-email').value.trim();
+  const pwd=document.getElementById('login-pwd').value;
+  const err=document.getElementById('login-err');
+  const user=DB.users.find(u=>u.email===email&&u.pwd===pwd);
+  if(!user){err.classList.remove('hidden');return;}
+  err.classList.add('hidden');
+  currentUser=user;currentRole='user';
+  closeModal('login-modal');
+  launchUserPortal();
+}
+
+function doAdminLogin(){
+  const email=document.getElementById('adm-email').value.trim();
+  const pwd=document.getElementById('adm-pwd').value;
+  const err=document.getElementById('adm-err');
+  if(email==='admin@weddingbliss.com'&&pwd===DB.adminPwd){
+    err.classList.add('hidden');
+    currentRole='admin';
+    closeModal('admin-login-modal');
+    launchAdminPortal();
+  } else {err.classList.remove('hidden');}
+}
+
+function logout(){
+  currentUser=null;currentRole=null;
+  hide('user-portal');hide('admin-portal');show('landing');
+  showToast('Logged out successfully!');
+}
+
+// ===== PORTALS =====
+function launchUserPortal(){
+  hide('landing');show('user-portal');
+  document.getElementById('user-av').textContent=currentUser.name[0].toUpperCase();
+  document.getElementById('user-name-display').textContent='Hello, '+currentUser.name+'!';
+  document.getElementById('profile-av-lg').textContent=currentUser.name[0].toUpperCase();
+  document.getElementById('prof-name').value=currentUser.name;
+  document.getElementById('prof-email').value=currentUser.email;
+  document.getElementById('prof-phone').value=currentUser.phone||'';
+  renderUserHalls();renderUserEvents();populateBookingDropdowns();renderUserBookings();
+  showToast('Welcome back, '+currentUser.name+'! 💕');
+}
+
+function launchAdminPortal(){
+  hide('landing');show('admin-portal');
+  updateAdminStats();renderAdminHalls();renderAdminEvents();
+  renderAdminBookings();renderAdminUsers();renderDashBookings();
+  showToast('Welcome, Admin! 👑');
+}
+
+// ===== PORTAL TABS =====
+function showPortalTab(tabId,btn){
+  ['halls-tab','events-tab','book-tab','mybookings-tab','profile-tab'].forEach(t=>{
+    document.getElementById(t).classList.add('hidden');
+  });
+  document.querySelectorAll('.p-tab').forEach(b=>b.classList.remove('active'));
+  show(tabId);btn.classList.add('active');
+  if(tabId==='mybookings-tab') renderUserBookings();
+}
+
+function showAdminTab(tabId,item){
+  ['a-dashboard','a-halls','a-events','a-bookings','a-users','a-password'].forEach(t=>{
+    document.getElementById(t).classList.add('hidden');
+  });
+  document.querySelectorAll('.admin-nav-item').forEach(i=>i.classList.remove('active'));
+  show(tabId);item.classList.add('active');
+  const titles={'a-dashboard':'Dashboard','a-halls':'Manage Halls','a-events':'Manage Events',
+    'a-bookings':'Bookings','a-users':'Users','a-password':'Change Password'};
+  document.getElementById('admin-page-title').textContent=titles[tabId]||tabId;
+  document.getElementById('admin-breadcrumb').textContent='Admin › '+(titles[tabId]||tabId);
+  if(tabId==='a-bookings') renderAdminBookings();
+  if(tabId==='a-users') renderAdminUsers();
+}
+
+// ===== RENDER USER HALLS =====
+function renderUserHalls(){
+  const g=document.getElementById('user-halls-grid');
+  g.innerHTML=DB.halls.map(h=>`
+    <div class="hall-card">
+      <div class="hall-img" style="background:linear-gradient(135deg,#fce4ec,#fff3e0);">
+        ${h.img?`<img src="${h.img}" alt="${h.name}" onerror="this.style.display='none'"/>`:''}
+        <div class="emoji-bg">${h.emoji||'🏛️'}</div>
+        <div class="hall-badge">${h.status}</div>
+      </div>
+      <div class="hall-info">
+        <h3>${h.name}</h3>
+        <div class="hall-meta">
+          <span>👥 Up to ${h.capacity}</span>
+          <span>📍 ${h.location}</span>
+        </div>
+        <p style="font-size:.82rem;color:var(--gray);margin-bottom:10px;">${h.desc}</p>
+        <div class="hall-price">₹${parseInt(h.price).toLocaleString()} <span>/ day</span></div>
+        ${h.status==='Available'?`<button class="hall-book-btn" onclick="quickBook(${h.id})">📋 Book This Hall</button>`:`<button class="hall-book-btn" disabled style="opacity:.5;cursor:not-allowed;">Not Available</button>`}
+      </div>
+    </div>`).join('');
+  // also update landing
+  document.getElementById('landing-halls-grid').innerHTML=g.innerHTML;
+}
+
+// ===== RENDER USER EVENTS =====
+function renderUserEvents(){
+  const g=document.getElementById('user-events-grid');
+  g.innerHTML=DB.events.map(e=>`
+    <div class="event-card">
+      <div class="event-icon">${e.icon}</div>
+      <h3>${e.name}</h3>
+      <p>${e.desc}</p>
+      <div class="event-tags">${e.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <div class="event-date">📅 ${e.date}</div>
+      <div style="font-size:1rem;font-weight:700;color:var(--pink);margin-top:10px;">₹${parseInt(e.price).toLocaleString()}</div>
+    </div>`).join('');
+  document.getElementById('landing-events-grid').innerHTML=g.innerHTML;
+}
+
+// ===== BOOKING =====
+function populateBookingDropdowns(){
+  const hs=document.getElementById('book-hall');
+  const es=document.getElementById('book-event');
+  hs.innerHTML=DB.halls.filter(h=>h.status==='Available').map(h=>`<option value="${h.id}">${h.name}</option>`).join('');
+  es.innerHTML=DB.events.map(e=>`<option value="${e.id}">${e.name}</option>`).join('');
+}
+
+function quickBook(hallId){
+  showPortalTab('book-tab',document.querySelectorAll('.p-tab')[2]);
+  document.getElementById('book-hall').value=hallId;
+}
+
+function submitBooking(){
+  const hallId=parseInt(document.getElementById('book-hall').value);
+  const eventId=parseInt(document.getElementById('book-event').value);
+  const date=document.getElementById('book-date').value;
+  const guests=document.getElementById('book-guests').value;
+  const couple=document.getElementById('book-couple').value.trim();
+  const notes=document.getElementById('book-notes').value;
+  if(!date||!guests||!couple){showToast('Please fill all required fields!','error');return;}
+  const hall=DB.halls.find(h=>h.id===hallId);
+  const event=DB.events.find(e=>e.id===eventId);
+  DB.bookings.push({
+    id:DB.bookings.length+1,userId:currentUser.id,userName:currentUser.name,
+    userEmail:currentUser.email,hallId,hallName:hall.name,
+    eventId,eventName:event.name,date,guests,couple,notes,status:'pending'
+  });
+  document.getElementById('book-date').value='';
+  document.getElementById('book-guests').value='';
+  document.getElementById('book-couple').value='';
+  document.getElementById('book-notes').value='';
+  showToast('Booking submitted successfully! 💕');
+  updateAdminStats();renderDashBookings();
+  showPortalTab('mybookings-tab',document.querySelectorAll('.p-tab')[3]);
+}
+
+function renderUserBookings(){
+  const tbody=document.getElementById('user-bookings-body');
+  const myBookings=DB.bookings.filter(b=>b.userId===currentUser.id);
+  if(!myBookings.length){tbody.innerHTML=`<tr><td colspan="6" style="text-align:center;color:var(--gray);padding:30px;">No bookings yet. Book your dream venue! 💕</td></tr>`;return;}
+  tbody.innerHTML=myBookings.map(b=>`
+    <tr>
+      <td>${b.couple}</td>
+      <td>${b.hallName}</td>
+      <td>${b.eventName}</td>
+      <td>${b.date}</td>
+      <td>${b.guests}</td>
+      <td><span class="status-badge ${b.status}">${b.status}</span></td>
+    </tr>`).join('');
+}
+
+// ===== PROFILE =====
+function saveProfile(){
+  const name=document.getElementById('prof-name').value.trim();
+  const phone=document.getElementById('prof-phone').value.trim();
+  const curPwd=document.getElementById('u-cur-pwd').value;
+  const newPwd=document.getElementById('u-new-pwd').value;
+  const confPwd=document.getElementById('u-conf-pwd').value;
+  currentUser.name=name;currentUser.phone=phone;
+  if(curPwd||newPwd||confPwd){
+    if(curPwd!==currentUser.pwd){showToast('Current password is incorrect!','error');return;}
+    if(newPwd.length<6){showToast('New password must be at least 6 characters!','error');return;}
+    if(newPwd!==confPwd){showToast('Passwords do not match!','error');return;}
+    currentUser.pwd=newPwd;
+    document.getElementById('u-cur-pwd').value='';
+    document.getElementById('u-new-pwd').value='';
+    document.getElementById('u-conf-pwd').value='';
+  }
+  document.getElementById('user-name-display').textContent='Hello, '+currentUser.name+'!';
+  document.getElementById('user-av').textContent=currentUser.name[0].toUpperCase();
+  document.getElementById('profile-av-lg').textContent=currentUser.name[0].toUpperCase();
+  showToast('Profile updated successfully! 💾');
+}
+
+// ===== ADMIN: HALLS =====
+function renderAdminHalls(){
+  const g=document.getElementById('admin-halls-grid');
+  g.innerHTML=DB.halls.map(h=>`
+    <div class="a-hall-card">
+      <div class="a-hall-thumb" style="background:linear-gradient(135deg,#fce4ec,#fff3e0);">
+        ${h.img?`<img src="${h.img}" alt="${h.name}" onerror="this.style.display='none'"/>`:''}
+        <span style="position:relative;z-index:1;font-size:3.5rem;">${h.emoji||'🏛️'}</span>
+      </div>
+      <div class="a-hall-body">
+        <h4>${h.name}</h4>
+        <div class="a-hall-meta">👥 ${h.capacity} | 📍 ${h.location} | <strong style="color:var(--pink);">₹${parseInt(h.price).toLocaleString()}</strong></div>
+        <span class="status-badge ${h.status==='Available'?'confirmed':h.status==='Booked'?'pending':'cancelled'}">${h.status}</span>
+        <div class="a-hall-actions" style="margin-top:10px;">
+          <button class="a-icon-btn edit-btn" onclick="editHall(${h.id})">✏️ Edit</button>
+          <button class="a-icon-btn del-btn" onclick="deleteHall(${h.id})">🗑️ Delete</button>
+        </div>
+      </div>
+    </div>`).join('');
+  document.getElementById('stat-halls').textContent=DB.halls.length;
+  renderUserHalls();
+}
+
+function editHall(id){
+  const h=DB.halls.find(x=>x.id===id);
+  if(!h) return;
+  editId=id;editModalType='hall';
+  document.getElementById('h-name').value=h.name;
+  document.getElementById('h-cap').value=h.capacity;
+  document.getElementById('h-price').value=h.price;
+  document.getElementById('h-loc').value=h.location;
+  document.getElementById('h-status').value=h.status;
+  document.getElementById('h-img').value=h.img||'';
+  document.getElementById('h-desc').value=h.desc||'';
+  document.getElementById('add-modal-title').textContent='✏️ Edit Hall';
+  show('add-event-form');hide('add-event-form');
+  show('add-hall-form');
+  show('add-modal');
+}
+
+function deleteHall(id){
+  if(!confirm('Delete this hall?')) return;
+  DB.halls=DB.halls.filter(h=>h.id!==id);
+  renderAdminHalls();showToast('Hall deleted!');
+}
+
+function saveHall(){
+  const name=document.getElementById('h-name').value.trim();
+  const cap=document.getElementById('h-cap').value;
+  const price=document.getElementById('h-price').value;
+  const loc=document.getElementById('h-loc').value.trim();
+  const status=document.getElementById('h-status').value;
+  const img=document.getElementById('h-img').value.trim();
+  const desc=document.getElementById('h-desc').value.trim();
+  if(!name||!cap||!price||!loc){showToast('Fill all required fields!','error');return;}
+  const emojis=['🏛️','🌹','💎','🌿','👑','🎊','🕌','🌺'];
+  if(editId){
+    const h=DB.halls.find(x=>x.id===editId);
+    Object.assign(h,{name,capacity:parseInt(cap),price:parseInt(price),location:loc,status,img,desc});
+    editId=null;showToast('Hall updated! 🏛️');
+  } else {
+    DB.halls.push({id:DB.nextHallId++,name,capacity:parseInt(cap),price:parseInt(price),
+      location:loc,status,img,desc,emoji:emojis[DB.halls.length%emojis.length]});
+    showToast('New hall added! 🌸');
+  }
+  closeAddModal();renderAdminHalls();
+}
+
+// ===== ADMIN: EVENTS =====
+function renderAdminEvents(){
+  const tbody=document.getElementById('admin-events-body');
+  tbody.innerHTML=DB.events.map(e=>`
+    <tr>
+      <td style="font-size:1.4rem;">${e.icon}</td>
+      <td style="font-weight:600;">${e.name}</td>
+      <td style="font-size:.82rem;color:var(--gray);max-width:200px;">${e.desc.substring(0,60)}...</td>
+      <td>${e.date}</td>
+      <td>${e.tags.map(t=>`<span class="tag" style="font-size:.7rem;">${t}</span>`).join(' ')}</td>
+      <td>
+        <button class="a-icon-btn edit-btn" onclick="editEvent(${e.id})">✏️</button>
+        <button class="a-icon-btn del-btn" onclick="deleteEvent(${e.id})" style="margin-left:5px;">🗑️</button>
+      </td>
+    </tr>`).join('');
+  document.getElementById('stat-events').textContent=DB.events.length;
+  renderUserEvents();
+}
+
+function editEvent(id){
+  const e=DB.events.find(x=>x.id===id);
+  if(!e) return;
+  editId=id;editModalType='event';
+  document.getElementById('e-name').value=e.name;
+  document.getElementById('e-icon').value=e.icon;
+  document.getElementById('e-date').value=e.date;
+  document.getElementById('e-price').value=e.price;
+  document.getElementById('e-desc').value=e.desc;
+  document.getElementById('e-tags').value=e.tags.join(', ');
+  document.getElementById('add-modal-title').textContent='✏️ Edit Event';
+  hide('add-hall-form');show('add-event-form');
+  show('add-modal');
+}
+
+function deleteEvent(id){
+  if(!confirm('Delete this event?')) return;
+  DB.events=DB.events.filter(e=>e.id!==id);
+  renderAdminEvents();showToast('Event deleted!');
+}
+
+function saveEvent(){
+  const name=document.getElementById('e-name').value.trim();
+  const icon=document.getElementById('e-icon').value.trim()||'🎊';
+  const date=document.getElementById('e-date').value;
+  const price=document.getElementById('e-price').value;
+  const desc=document.getElementById('e-desc').value.trim();
+  const tagsRaw=document.getElementById('e-tags').value;
+  const tags=tagsRaw.split(',').map(t=>t.trim()).filter(t=>t);
+  if(!name||!date||!desc){showToast('Fill all required fields!','error');return;}
+  if(editId){
+    const e=DB.events.find(x=>x.id===editId);
+    Object.assign(e,{name,icon,date,price:parseInt(price)||0,desc,tags});
+    editId=null;showToast('Event updated! 🎊');
+  } else {
+    DB.events.push({id:DB.nextEventId++,name,icon,date,price:parseInt(price)||0,desc,tags});
+    showToast('New event added! 🌸');
+  }
+  closeAddModal();renderAdminEvents();populateBookingDropdowns();
+}
+
+// ===== ADMIN: BOOKINGS =====
+let bookingFilter='all';
+function renderAdminBookings(filter){
+  if(filter) bookingFilter=filter;
+  const tbody=document.getElementById('admin-bookings-body');
+  let data=DB.bookings;
+  if(bookingFilter!=='all') data=data.filter(b=>b.status===bookingFilter);
+  if(!data.length){tbody.innerHTML=`<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--gray);">No bookings found.</td></tr>`;return;}
+  tbody.innerHTML=data.map(b=>`
+    <tr>
+      <td>${b.couple}</td>
+      <td style="font-size:.82rem;">${b.userName}<br/><span style="color:var(--gray);font-size:.75rem;">${b.userEmail}</span></td>
+      <td>${b.hallName}</td>
+      <td>${b.eventName}</td>
+      <td>${b.date}</td>
+      <td>${b.guests}</td>
+      <td><span class="status-badge ${b.status}">${b.status}</span></td>
+      <td>
+        <button class="a-icon-btn edit-btn" onclick="changeBookingStatus(${b.id},'confirmed')">✅</button>
+        <button class="a-icon-btn del-btn" onclick="changeBookingStatus(${b.id},'cancelled')" style="margin-left:4px;">❌</button>
+      </td>
+    </tr>`).join('');
+  document.getElementById('stat-bookings').textContent=DB.bookings.length;
+}
+
+function changeBookingStatus(id,status){
+  const b=DB.bookings.find(x=>x.id===id);
+  if(b){b.status=status;renderAdminBookings();renderDashBookings();showToast(`Booking ${status}!`);}
+}
+
+function filterBookings(f,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderAdminBookings(f);
+}
+
+function renderDashBookings(){
+  const tbody=document.getElementById('dash-bookings-body');
+  const last5=DB.bookings.slice(-5).reverse();
+  if(!last5.length){tbody.innerHTML=`<tr><td colspan="4" style="text-align:center;padding:20px;color:var(--gray);">No bookings yet.</td></tr>`;return;}
+  tbody.innerHTML=last5.map(b=>`
+    <tr>
+      <td style="padding:10px 15px;font-size:.85rem;border-bottom:1px solid #f9e0ec;">${b.couple}</td>
+      <td style="padding:10px 15px;font-size:.85rem;border-bottom:1px solid #f9e0ec;">${b.hallName}</td>
+      <td style="padding:10px 15px;font-size:.85rem;border-bottom:1px solid #f9e0ec;">${b.date}</td>
+      <td style="padding:10px 15px;font-size:.85rem;border-bottom:1px solid #f9e0ec;"><span class="status-badge ${b.status}">${b.status}</span></td>
+    </tr>`).join('');
+}
+
+// ===== ADMIN: USERS =====
+function renderAdminUsers(){
+  const tbody=document.getElementById('admin-users-body');
+  if(!DB.users.length){tbody.innerHTML=`<tr><td colspan="6" style="text-align:center;padding:30px;color:var(--gray);">No registered users yet.</td></tr>`;return;}
+  tbody.innerHTML=DB.users.map((u,i)=>`
+    <tr>
+      <td>${i+1}</td>
+      <td><strong>${u.name}</strong></td>
+      <td>${u.email}</td>
+      <td>${u.phone||'—'}</td>
+      <td>${DB.bookings.filter(b=>b.userId===u.id).length}</td>
+      <td>${u.joined||'—'}</td>
+    </tr>`).join('');
+  document.getElementById('stat-users').textContent=DB.users.length;
+}
+
+// ===== ADMIN: STATS =====
+function updateAdminStats(){
+  document.getElementById('stat-halls').textContent=DB.halls.length;
+  document.getElementById('stat-events').textContent=DB.events.length;
+  document.getElementById('stat-bookings').textContent=DB.bookings.length;
+  document.getElementById('stat-users').textContent=DB.users.length;
+}
+
+// ===== ADMIN: CHANGE PASSWORD =====
+function checkPwdStrength(pwd){
+  const fill=document.getElementById('pwd-fill');
+  const hint=document.getElementById('pwd-hint');
+  let strength=0;
+  if(pwd.length>=6) strength++;
+  if(pwd.length>=10) strength++;
+  if(/[A-Z]/.test(pwd)) strength++;
+  if(/[0-9]/.test(pwd)) strength++;
+  if(/[^A-Za-z0-9]/.test(pwd)) strength++;
+  const pct=[0,20,40,60,80,100][strength];
+  const colors=['#eee','#f44336','#ff9800','#ffeb3b','#00e676','#00c853'][strength];
+  const labels=['','Weak','Fair','Good','Strong','Very Strong'][strength];
+  fill.style.width=pct+'%';fill.style.background=colors;hint.textContent=labels;
+}
+
+function changeAdminPwd(){
+  const cur=document.getElementById('a-cur-pwd').value;
+  const nw=document.getElementById('a-new-pwd').value;
+  const conf=document.getElementById('a-conf-pwd').value;
+  const err=document.getElementById('pwd-err');
+  if(cur!==DB.adminPwd){err.textContent='Current password is incorrect!';err.classList.remove('hidden');return;}
+  if(nw.length<6){err.textContent='New password must be at least 6 characters!';err.classList.remove('hidden');return;}
+  if(nw!==conf){err.textContent='Passwords do not match!';err.classList.remove('hidden');return;}
+  DB.adminPwd=nw;
+  err.classList.add('hidden');
+  document.getElementById('a-cur-pwd').value='';
+  document.getElementById('a-new-pwd').value='';
+  document.getElementById('a-conf-pwd').value='';
+  document.getElementById('pwd-fill').style.width='0';
+  document.getElementById('pwd-hint').textContent='';
+  showToast('Admin password changed successfully! 🔒');
+}
+
+// ===== ADD MODAL =====
+function openAddModal(type){
+  editId=null;editModalType=type;
+  document.getElementById('add-modal-title').textContent=type==='hall'?'➕ Add New Hall':'➕ Add New Event';
+  if(type==='hall'){show('add-hall-form');hide('add-event-form');}
+  else{hide('add-hall-form');show('add-event-form');}
+  ['h-name','h-cap','h-price','h-loc','h-img','h-desc'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('h-status').value='Available';
+  ['e-name','e-icon','e-date','e-price','e-desc','e-tags'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  show('add-modal');
+}
+function closeAddModal(){hide('add-modal');editId=null;}
+
+// ===== INIT =====
+renderUserHalls();renderUserEvents();
+</script>
+</body>
+</html>
